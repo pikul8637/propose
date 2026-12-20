@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marvelous Love — For My Suuuu ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #0c050a;
+      --bg-plum: #24091b;
+      --card-bg: rgba(255, 245, 248, 0.055);
+      --rose: #ff4d79;
+      --rose-soft: #ff9ab2;
+      --crimson: #b91c34;
+      --gold: #f5d38c;
+      --gold-bright: #fff0c2;
+      --text: #fff7f9;
+      --muted: #e5c6d0;
+      --border-gold: rgba(245, 211, 140, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(185, 28, 52, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(245, 211, 140, 0.14) 0%, transparent 42%),
+        linear-gradient(170deg, var(--bg-plum) 0%, var(--bg-obsidian) 58%, #070306 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Background Hearts */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 10px rgba(255, 77, 121, 0.55));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.75) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.5; }
+      100% {
+        transform: translateY(-115vh) scale(1.25) rotate(24deg);
+        opacity: 0;
+      }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 4.5rem;
+    }
+
+    /* Top Nav Pills */
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.25s ease;
+    }
+
+    .nav-pill:hover {
+      color: var(--gold-bright);
+      border-color: var(--border-gold);
+      transform: translateY(-2px);
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.02));
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-gold);
+      border-radius: 28px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        0 0 48px rgba(255, 77, 121, 0.16),
+        inset 0 0 24px rgba(255, 154, 178, 0.06);
+    }
+
+    /* Opening Proposal Hero */
+    .hero-card {
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-bottom: 2.6rem;
+      animation: cardIn 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .ribbon {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      background: rgba(245, 211, 140, 0.08);
+      padding: 0.42rem 1.15rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
+
+    .beating-heart {
+      font-size: 3.2rem;
+      display: inline-block;
+      animation: heartbeat 1.35s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(255, 77, 121, 0.8));
+      margin-bottom: 0.4rem;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.22); }
+      30% { transform: scale(1.04); }
+      45% { transform: scale(1.18); }
+    }
+
+    .letter-heading {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(3.1rem, 9vw, 4.7rem);
+      font-weight: 400;
+      line-height: 1.22;
+      min-height: 1.25em;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: baseline;
+      margin-bottom: 0.7rem;
+    }
+
+    .letter-heading .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(18px) scale(0.75);
+      filter: blur(4px);
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 45%, var(--rose-soft) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: letterReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .letter-heading .space {
+      display: inline-block;
+      width: 0.28em;
+    }
+
+    @keyframes letterReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .hero-sub {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 1.8rem;
+      line-height: 1.75;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+      position: relative;
+      min-height: 54px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, var(--rose) 0%, var(--crimson) 100%);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(255, 77, 121, 0.45);
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 14px 32px rgba(255, 77, 121, 0.65);
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .celebration-banner {
+      display: none;
+      margin-top: 1.8rem;
+      padding: 1.6rem;
+      border-radius: 20px;
+      background: rgba(255, 77, 121, 0.12);
+      border: 1px solid rgba(255, 154, 178, 0.45);
+      animation: cardIn 0.55s ease;
+    }
+
+    .celebration-banner.show {
+      display: block;
+    }
+
+    .celebration-banner p {
+      font-family: "Playfair Display", serif;
+      font-size: 1.12rem;
+      line-height: 1.7;
+      margin-top: 0.4rem;
+    }
+
+    /* Section Headings */
+    .section-head {
+      text-align: center;
+      margin-bottom: 1.6rem;
+    }
+
+    .section-head .kicker {
+      font-size: 0.72rem;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-head h2 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      color: var(--gold-bright);
+      letter-spacing: 1px;
+    }
+
+    /* Marvel Quotes Grid */
+    .quotes-section {
+      margin-bottom: 2.8rem;
+    }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .quote-card {
+      padding: 1.45rem 1.4rem;
+      border-radius: 20px;
+      background: var(--card-bg);
+      border: 1px solid rgba(245, 211, 140, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .quote-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    .quote-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .quote-num {
+      font-family: "Cinzel", serif;
+      font-size: 0.78rem;
+      color: var(--rose-soft);
+      letter-spacing: 1px;
+    }
+
+    .quote-hero {
+      font-family: "Cinzel", serif;
+      font-size: 0.98rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .quote-text {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    /* Master Invitation Card (Dec 30 Birthday Date) */
+    .invite-card {
+      padding: 2.5rem 2rem;
+      margin-bottom: 2.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .invite-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 77, 121, 0.25), rgba(245, 211, 140, 0.18));
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+
+    .invite-card h2 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(1.45rem, 3.6vw, 2.1rem);
+      color: var(--gold-bright);
+      margin-bottom: 1.1rem;
+      line-height: 1.3;
+    }
+
+    .invite-letter p {
+      font-family: "Playfair Display", serif;
+      font-size: 1.06rem;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .invite-letter p.highlight {
+      color: var(--gold-bright);
+      font-style: italic;
+      font-size: 1.12rem;
+    }
+
+    /* Affectionate Closing */
+    .closing-card {
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+    }
+
+    .nicknames {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin: 1.1rem 0 1.4rem;
+    }
+
+    .nick-chip {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 1.02rem;
+      padding: 0.42rem 1.05rem;
+      border-radius: 999px;
+      background: rgba(255, 77, 121, 0.14);
+      border: 1px solid rgba(255, 154, 178, 0.35);
+      color: var(--rose-soft);
+    }
+
+    .sign-off {
+      font-family: "Great Vibes", cursive;
+      font-size: 2.5rem;
+      color: var(--gold-bright);
+      line-height: 1.2;
+    }
+
+    /* Burst Hearts */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 1.45rem;
+      animation: burst 1.8s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.45) rotate(var(--rot)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="hearts-bg" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <nav class="nav-strip" aria-label="Sections">
+      <a class="nav-pill" href="#proposal">My Confession</a>
+      <a class="nav-pill" href="#marvel-lines">10 Marvel Lines</a>
+      <a class="nav-pill" href="#doomsday-date">Dec 30 Birthday Date</a>
+      <a class="nav-pill" href="#closing">For My Suuuu</a>
+      <a class="nav-pill" href="roses.html">🌹 Digital Roses</a>
+    </nav>
+
+    <!-- Opening Proposal Hero -->
+    <section class="glass-card hero-card" id="proposal">
+      <div class="ribbon">Marvelous Love &bull; Birthday Edition</div>
+      <div class="beating-heart">❤️</div>
+      <h1 class="letter-heading" id="main-line" aria-label="I love u Suuuu"></h1>
+      <p class="hero-sub">
+        Ten superhero vows, one birthday wish, and a lifetime of choosing you—starting with
+        <strong>December 30th</strong> for <em>Avengers: Doomsday</em>.
+      </p>
+
+      <div class="btn-row">
+        <button class="btn btn-yes" id="yes-btn">Yes, Forever &amp; Always ❤️</button>
+        <button class="btn btn-no" id="no-btn">Let me think</button>
+        <a class="btn btn-no" href="roses.html" style="text-decoration: none;">Open Rose Surprise 🌹</a>
+      </div>
+
+      <div class="celebration-banner" id="celebration-banner">
+        <h3 class="letter-heading" id="celebration-line" style="font-size: 2.8rem; min-height: 1.1em;"></h3>
+        <p>
+          Best birthday gift ever. Popcorn is ready, seats are booked in my heart, and December 30th is officially ours.
+        </p>
+      </div>
+    </section>
+
+    <!-- 10 Marvel Proposal Lines -->
+    <section class="quotes-section" id="marvel-lines">
+      <div class="section-head">
+        <span class="kicker">Proposal Lines Inspired by Marvel</span>
+        <h2>Every Universe Leads to You</h2>
+      </div>
+      <div class="quotes-grid" id="quotes-grid"></div>
+    </section>
+
+    <!-- Master Proposal & Movie Date Invitation (Updated to Dec 30) -->
+    <section class="glass-card invite-card" id="doomsday-date">
+      <div class="invite-date-pill">🎂 Birthday Movie Date &bull; December 30th &bull; Avengers: Doomsday</div>
+      <h2>The Grand Proposal &amp; Movie Date Invitation</h2>
+      <div class="invite-letter">
+        <p>
+          “I know you haven't watched these superhero movies, but to me, every single quote above isn't about
+          superheroes or comic books—it's about how deeply, passionately, and endlessly I love you.
+        </p>
+        <p>
+          Each story holds a universe of sacrifice, devotion, and boundless love, and I want nothing more than to step
+          into that world together with you. So come with me, let's sit back, pop some popcorn, and start our journey
+          through these amazing movies step-by-step.
+        </p>
+        <p class="highlight">
+          And as our grand date, I want to take you to the theater this December 30th for Avengers: Doomsday to
+          experience the biggest epic on the big screen together—and more than anything, it's also my birthday, so I
+          just want you to stay right there beside me and make that day truly make me feel valued.
+        </p>
+        <p>
+          Because while those movies take hours to finish, the love story I want to build with you will last for the
+          rest of our lives and onwards. Will you watch them with me... and be mine forever?”
+        </p>
+      </div>
+    </section>
+
+    <!-- Affectionate Closing -->
+    <section class="glass-card closing-card" id="closing">
+      <span class="ribbon">From Every Corner of My Heart</span>
+      <div class="nicknames">
+        <span class="nick-chip">my suchi</span>
+        <span class="nick-chip">my susii</span>
+        <span class="nick-chip">my suun</span>
+        <span class="nick-chip">my Suuuu</span>
+      </div>
+      <p class="hero-sub" style="margin-bottom: 0.7rem;">
+        You are my favorite chapter, my calmest harbor, and my forever love.
+      </p>
+      <div class="sign-off">I love you, my Suuuu 💖</div>
+    </section>
+  </main>
+
+  <script>
+    const marvelQuotes = [
+      {
+        num: "01",
+        character: "Iron Man (Tony Stark)",
+        line: "“They say no amount of money ever bought a second of time, but every single second spent with you is priceless. You are the one thing I can't live without. I love you 3000. Will you be my endgame and marry me?”"
+      },
+      {
+        num: "02",
+        character: "Captain America (Steve Rogers)",
+        line: "“I've spent a long time looking for where I belong, but with you, I'm finally home. I'm with you to the end of the line. Will you make me the happiest man alive and marry me?”"
+      },
+      {
+        num: "03",
+        character: "Doctor Strange",
+        line: "“Out of fourteen million possibilities, there is only one future I want—the one with you. I love you in every universe. Will you do me the honor of being mine forever?”"
+      },
+      {
+        num: "04",
+        character: "Vision & Wanda (Scarlet Witch)",
+        line: "“Before you, my world was quiet, but you gave my heart a reason to beat. What is love, if not affection enduring? You are my past, my present, and my entire future. Will you marry me?”"
+      },
+      {
+        num: "05",
+        character: "Spider-Man (Peter Parker)",
+        line: "“Loving you wasn't a choice; it was a leap of faith, and it's the best decision I've ever made. You're my safest place and my greatest adventure. Will you take this leap with me and be mine forever?”"
+      },
+      {
+        num: "06",
+        character: "Thanos (The Ultimate Destiny)",
+        line: "“My search for happiness ended the moment I found you. Falling for you wasn't an option—it was inevitable. You make my life perfectly balanced, as all things should be. Will you spend forever with me?”"
+      },
+      {
+        num: "07",
+        character: "Loki (God of Mischief)",
+        line: "“I used to think love was a dagger, but loving you became my most glorious purpose. I don't want a universe where you aren't by my side. Will you rule my heart forever?”"
+      },
+      {
+        num: "08",
+        character: "Thor (God of Thunder)",
+        line: "“I've traveled across realms and faced cosmic battles, but nothing compares to the power of your love. With you, I am always worthy. Will you spend eternity with me?”"
+      },
+      {
+        num: "09",
+        character: "Erik Killmonger (Unstoppable Passion)",
+        line: "“People spend their lives searching for something worth fighting for. The moment I met you, my search ended. I'd cross oceans, break barriers, and fight any power in the world just to keep you safe. Will you be mine forever?”"
+      },
+      {
+        num: "10",
+        character: "Venom & Eddie Brock (The Perfect Match)",
+        line: "“On my own, I was incomplete, but together, we are unstoppable. We are two souls made for each other. Will you marry me and make us one forever?”"
+      }
+    ];
+
+    const quotesGrid = document.getElementById("quotes-grid");
+    marvelQuotes.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "quote-card";
+      card.innerHTML = `
+        <div class="quote-top">
+          <span class="quote-hero">${item.character}</span>
+          <span class="quote-num">#${item.num}</span>
+        </div>
+        <p class="quote-text">${item.line}</p>
+      `;
+      quotesGrid.appendChild(card);
+    });
+
+    // Letter-by-letter reveal
+    function revealLetters(element, text, startDelay = 0.25, step = 0.13) {
+      element.innerHTML = "";
+      let delay = startDelay;
+      [...text].forEach((ch) => {
+        const span = document.createElement("span");
+        if (ch === " ") {
+          span.className = "space";
+          span.innerHTML = "&nbsp;";
+        } else {
+          span.className = "char";
+          span.textContent = ch;
+          span.style.animationDelay = `${delay}s`;
+          delay += step;
+        }
+        element.appendChild(span);
+      });
+    }
+
+    revealLetters(document.getElementById("main-line"), "I love u Suuuu", 0.3, 0.13);
+
+    // Floating hearts
+    const heartsBg = document.getElementById("hearts-bg");
+    const heartSymbols = ["❤️", "💖", "💗", "✨", "💕"];
+    for (let i = 0; i < 24; i++) {
+      const heart = document.createElement("span");
+      heart.className = "floating-heart";
+      heart.textContent = heartSymbols[i % heartSymbols.length];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = 14 + Math.random() * 20 + "px";
+      heart.style.animationDuration = 6 + Math.random() * 8 + "s";
+      heart.style.animationDelay = Math.random() * 8 + "s";
+      heartsBg.appendChild(heart);
+    }
+
+    // Playful dodging "No" button
+    const noBtn = document.getElementById("no-btn");
+    const noTexts = ["Are you sure?", "Think again 🥺", "No escape!", "Try Yes ❤️"];
+    let noCount = 0;
+
+    function moveNoButton() {
+      const x = (Math.random() - 0.5) * 190;
+      const y = (Math.random() - 0.5) * 110;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      noBtn.textContent = noTexts[noCount % noTexts.length];
+      noCount++;
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    // Yes celebration
+    const yesBtn = document.getElementById("yes-btn");
+    const banner = document.getElementById("celebration-banner");
+
+    yesBtn.addEventListener("click", () => {
+      banner.classList.add("show");
+      revealLetters(document.getElementById("celebration-line"), "I love u Suuuu", 0.15, 0.11);
+
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+
+      for (let i = 0; i < 50; i++) {
+        const p = document.createElement("span");
+        p.className = "burst-heart";
+        p.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        p.style.left = centerX + "px";
+        p.style.top = centerY + "px";
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 120 + Math.random() * 300;
+        p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        p.style.setProperty("--rot", `${(Math.random() - 0.5) * 360}deg`);
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1800);
+      }
+    });
+  </script>
+</body>
+</html>

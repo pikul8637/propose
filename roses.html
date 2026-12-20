@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Roses For My Suuuu 🌹</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0e0409;
+      --bg-wine: #2c0819;
+      --rose: #ff3b6b;
+      --rose-soft: #ff9ab5;
+      --gold: #f5d38c;
+      --gold-bright: #fff1c7;
+      --text: #fff7f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 59, 107, 0.25) 0%, transparent 55%),
+        radial-gradient(circle at 15% 80%, rgba(245, 211, 140, 0.14) 0%, transparent 45%),
+        linear-gradient(165deg, var(--bg-wine) 0%, var(--bg-dark) 70%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      user-select: none;
+    }
+
+    /* Background Floating Petals & "I love u" Rain */
+    .sky {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      font-size: 1.3rem;
+      opacity: 0;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(112vh) rotate(320deg) translateX(40px); opacity: 0; }
+    }
+
+    /* Back Link */
+    .back-link {
+      position: fixed;
+      top: 1.2rem;
+      left: 1.2rem;
+      z-index: 10;
+      text-decoration: none;
+      color: var(--gold-bright);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(245, 211, 140, 0.38);
+      backdrop-filter: blur(10px);
+      transition: all 0.25s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 59, 107, 0.28);
+      border-color: var(--rose-soft);
+      transform: translateX(-3px);
+    }
+
+    /* Center Stage Card */
+    .stage {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+      width: 100%;
+      padding: 2.8rem 2rem;
+      text-align: center;
+      border-radius: 30px;
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(245, 211, 140, 0.38);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.6),
+        0 0 60px rgba(255, 59, 107, 0.22);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .hero-rose {
+      font-size: 4.5rem;
+      display: inline-block;
+      cursor: pointer;
+      filter: drop-shadow(0 0 24px rgba(255, 59, 107, 0.75));
+      animation: pulseRose 2.2s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+
+    .hero-rose:active {
+      transform: scale(0.88);
+    }
+
+    @keyframes pulseRose {
+      0%, 100% { transform: scale(1) rotate(-3deg); }
+      50% { transform: scale(1.12) rotate(3deg); }
+    }
+
+    h1 {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.8rem, 8vw, 4.2rem);
+      font-weight: 400;
+      margin: 0.5rem 0 0.4rem;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--rose-soft));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      color: #f3d2dc;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 1.8rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, var(--rose), #b8143b);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(255, 59, 107, 0.45);
+    }
+
+    .btn-rose:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 14px 34px rgba(255, 59, 107, 0.7);
+    }
+
+    .btn-gold {
+      background: rgba(245, 211, 140, 0.14);
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 211, 140, 0.48);
+    }
+
+    .btn-gold:hover {
+      background: rgba(245, 211, 140, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .counter {
+      margin-top: 1.4rem;
+      font-size: 0.82rem;
+      color: var(--gold);
+      letter-spacing: 0.8px;
+    }
+
+    /* Digital Rose & "I love u" Popups */
+    .rose-popup {
+      position: fixed;
+      z-index: 20;
+      pointer-events: none;
+      text-align: center;
+      animation: popFloat 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .rose-popup .r-icon {
+      display: block;
+      font-size: 2.3rem;
+      filter: drop-shadow(0 0 14px rgba(255, 59, 107, 0.8));
+    }
+
+    .rose-popup .r-text {
+      display: inline-block;
+      margin-top: 0.2rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(28, 7, 17, 0.85);
+      border: 1px solid rgba(245, 211, 140, 0.45);
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    @keyframes popFloat {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.35);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.12);
+      }
+      35% {
+        transform: translate(-50%, -62%) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -160px) scale(0.95);
+      }
+    }
+
+    /* Endless Love Wall Modal */
+    .love-wall {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10, 3, 7, 0.9);
+      backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .love-wall.open {
+      display: flex;
+    }
+
+    .wall-close {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.2rem;
+      border: 1px solid rgba(245, 211, 140, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .wall-grid {
+      max-width: 900px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .love-chip {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 59, 107, 0.22), rgba(245, 211, 140, 0.14));
+      border: 1px solid rgba(255, 154, 181, 0.4);
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      color: var(--gold-bright);
+      font-size: 0.98rem;
+      animation: chipIn 0.4s ease backwards;
+    }
+
+    @keyframes chipIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <a class="back-link" href="index.html">&larr; Back to Proposal</a>
+
+  <main class="stage">
+    <span class="eyebrow">A Bouquet That Never Fades</span>
+    <div class="hero-rose" id="hero-rose" title="Tap for a rose">🌹</div>
+    <h1>Roses for My Suuuu</h1>
+    <p class="subtitle">
+      Tap anywhere on the screen—or hit the button below—for digital roses and endless “I love u” popups made just for you.
+    </p>
+    <div class="btn-group">
+      <button class="btn btn-rose" id="shower-btn">Shower Me With Roses 🌹</button>
+      <button class="btn btn-gold" id="wall-btn">100× I Love U 💖</button>
+    </div>
+    <p class="counter" id="counter">Roses sent: 0</p>
+  </main>
+
+  <div class="love-wall" id="love-wall" role="dialog" aria-modal="true">
+    <button class="wall-close" id="wall-close" aria-label="Close">&times;</button>
+    <h1 style="margin-bottom: 0.5rem;">Endless I Love U</h1>
+    <div class="wall-grid" id="wall-grid"></div>
+  </div>
+
+  <script>
+    const sky = document.getElementById("sky");
+    const counterEl = document.getElementById("counter");
+    const messages = [
+      "I love u Suuuu ❤️",
+      "I love u my suchi 🌹",
+      "I love u my susii 💖",
+      "I love u my suun 💕",
+      "Forever yours 🌹",
+      "I love u 3000 ❤️",
+      "Always you, Suuuu ✨",
+      "I love u so much 🌹",
+      "My heart is yours 💖",
+      "I love u endlessly 💕"
+    ];
+    const roseIcons = ["🌹", "🥀", "🌷", "💖", "❤️"];
+    let roseCount = 0;
+
+    // Falling petals
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement("span");
+      p.className = "petal";
+      p.textContent = i % 3 === 0 ? "🌹" : "🌸";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.fontSize = 14 + Math.random() * 16 + "px";
+      p.style.animationDuration = 7 + Math.random() * 8 + "s";
+      p.style.animationDelay = Math.random() * 8 + "s";
+      sky.appendChild(p);
+    }
+
+    function spawnRosePopup(x, y) {
+      const el = document.createElement("div");
+      el.className = "rose-popup";
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      const icon = roseIcons[Math.floor(Math.random() * roseIcons.length)];
+      const msg = messages[Math.floor(Math.random() * messages.length)];
+      el.innerHTML = `<span class="r-icon">${icon}</span><span class="r-text">${msg}</span>`;
+      document.body.appendChild(el);
+
+      roseCount++;
+      counterEl.textContent = `Roses sent: ${roseCount}`;
+      setTimeout(() => el.remove(), 2400);
+    }
+
+    // Tap anywhere for a rose popup
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("button") || e.target.closest("a") || e.target.closest(".love-wall")) return;
+      spawnRosePopup(e.clientX, e.clientY);
+    });
+
+    // Rose shower button
+    document.getElementById("shower-btn").addEventListener("click", () => {
+      for (let i = 0; i < 14; i++) {
+        setTimeout(() => {
+          const rx = 60 + Math.random() * (window.innerWidth - 120);
+          const ry = 140 + Math.random() * (window.innerHeight - 240);
+          spawnRosePopup(rx, ry);
+        }, i * 110);
+      }
+    });
+
+    // Tap the center rose
+    document.getElementById("hero-rose").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const rect = e.target.getBoundingClientRect();
+      for (let i = 0; i < 5; i++) {
+        spawnRosePopup(
+          rect.left + rect.width / 2 + (Math.random() - 0.5) * 140,
+          rect.top + rect.height / 2 + (Math.random() - 0.5) * 60
+        );
+      }
+    });
+
+    // 100× I Love U Wall
+    const wall = document.getElementById("love-wall");
+    const wallGrid = document.getElementById("wall-grid");
+    document.getElementById("wall-btn").addEventListener("click", () => {
+      wallGrid.innerHTML = "";
+      for (let i = 0; i < 60; i++) {
+        const chip = document.createElement("span");
+        chip.className = "love-chip";
+        chip.textContent = messages[i % messages.length];
+        chip.style.animationDelay = `${i * 0.025}s`;
+        wallGrid.appendChild(chip);
+      }
+      wall.classList.add("open");
+    });
+
+    document.getElementById("wall-close").addEventListener("click", () => {
+      wall.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
